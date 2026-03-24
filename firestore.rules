@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: caller is authenticated
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Helper: caller owns the resource (uid match)
+    function isOwner(uid) {
+      return isAuth() && request.auth.uid == uid;
+    }
+
+    // ── Users ──────────────────────────────────────────────────
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ── Records ────────────────────────────────────────────────
+    match /records/{uid}/items/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ── Budgets ────────────────────────────────────────────────
+    match /budgets/{uid}/months/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ── Documents ──────────────────────────────────────────────
+    match /documents/{uid}/files/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ── Categories ─────────────────────────────────────────────
+    match /categories/{uid}/items/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ── Notifications ──────────────────────────────────────────
+    match /notifications/{uid}/items/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // Deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

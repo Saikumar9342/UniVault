@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
+import '../studio_ui/studio_ui_theme.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
@@ -46,7 +47,11 @@ class _PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return ElevatedButton(
+      style: studioUiPrimaryStyle(context, primary: scheme.primary,
+        onPrimary: scheme.onPrimary, fallbackRadius: AppSpacing.buttonRadius,
+        enabled: !btn.isLoading && btn.onPressed != null),
       onPressed: btn.isLoading ? null : btn.onPressed,
       child: _child(),
     );

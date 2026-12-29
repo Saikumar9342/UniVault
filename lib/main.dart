@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'firebase_options.dart';
 import 'routes/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'studio_ui/studio_ui_host.dart';
+import 'studio_ui/studio_ui_theme.dart';
 import 'providers/theme_provider.dart';
 import 'services/notification_service.dart';
 
@@ -34,13 +36,16 @@ class UniVaultApp extends ConsumerWidget {
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeModeProvider);
 
-    return MaterialApp.router(
+    return StudioUiHost(
+      product: 'univault',
+      builder: (_, ui) => MaterialApp.router(
       title: 'UniVault',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: applyStudioUiTheme(AppTheme.light, ui),
+      darkTheme: applyStudioUiTheme(AppTheme.dark, ui),
       themeMode: themeMode,
       routerConfig: router,
+      ),
     );
   }
 }

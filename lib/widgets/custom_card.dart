@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
+import '../studio_ui/studio_ui_host.dart';
+import '../studio_ui/studio_ui_theme.dart';
 
 class CustomCard extends StatelessWidget {
   const CustomCard({
@@ -26,11 +28,9 @@ class CustomCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = borderRadius ?? AppSpacing.cardRadius;
-
-    return Container(
-      margin: margin,
-      decoration: BoxDecoration(
+    final baseRadius = borderRadius ?? AppSpacing.cardRadius;
+    final radius = borderRadius ?? StudioUiHost.of(context).radius(baseRadius);
+    final original = BoxDecoration(
         color:        gradient == null ? (color ?? Theme.of(context).cardTheme.color) : null,
         gradient:     gradient,
         borderRadius: BorderRadius.circular(radius),
@@ -49,6 +49,12 @@ class CustomCard extends StatelessWidget {
                 )
               ]
             : null,
+      );
+    return Container(
+      margin: margin,
+      decoration: borderRadius != null ? original : studioUiCard(
+        context: context, radius: baseRadius, original: original,
+        semantic: color != null || gradient != null || elevation != 0,
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radius),
